@@ -2,8 +2,8 @@
 
 Gem::Specification.new do |s|
   s.name        = 'quickfix_ruby_ud'
-  s.version     = '2.0.12'
-  s.date        = '2026-04-02'
+  s.version     = '2.0.13'
+  s.date        = '2026-12-08'
   s.summary     = 'QuickFIX'
   s.description = 'FIX (Financial Information eXchange) protocol implementation'
   s.authors     = ['Oren Miller', 'Tom Kerr', 'Michael Newman']

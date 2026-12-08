@@ -53,7 +53,10 @@ end
 
 # Set flags
 # TODO(tckerr) confirm -std=c++20 isn't needed (it broke compilation on the linux targets)
-cxxflags = '-std=c++2a -DHAVE_SSL=1 -DHAVE_POSTGRESQL=1'
+# -O2 is set here because mkmf's $CXXFLAGS starts from RbConfig::CONFIG["CXXFLAGS"], which is
+# empty in the Rubies we build and run on. Ruby's optflags (-O3) only reach CFLAGS, and every
+# source here is C++, so without this the engine and the SWIG wrapper compile at -O0.
+cxxflags = '-std=c++2a -O2 -DHAVE_SSL=1 -DHAVE_POSTGRESQL=1'
 pg_include_dir = fetch_pg_include_dir
 openssl_dir = fetch_openssl_dir
 
